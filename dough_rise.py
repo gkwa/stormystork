@@ -39,14 +39,14 @@ def calculate_rise(starting_volume, side_reading, dome_peak, targets=None):
     print()
 
     if rise_pct >= max(targets):
-        print(f"Result: At {rise_pct:.1f}% rise — ready to shape!")
+        print(f"Result: At {rise_pct:.1f}% rise — all targets reached.")
         return
 
     next_target = min(t for t in targets if v0 * (1 + t / 100) > v)
     next_vol = v0 * (1 + next_target / 100)
     remaining = next_vol - v
     print(
-        f"Result: At {rise_pct:.1f}% rise — need {remaining:.0f}mL more to reach {next_target}%. Keep fermenting!"
+        f"Result: At {rise_pct:.1f}% rise — need {remaining:.0f}mL more to reach {next_target}%."
     )
 
 
