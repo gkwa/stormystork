@@ -1,7 +1,7 @@
 import argparse
 
 
-DEFAULT_TARGETS = [50, 62.5, 75, 80, 90, 100, 110, 120]
+DEFAULT_TARGETS = list(range(10, 201, 5))
 
 
 def calculate_rise(starting_volume, side_reading, dome_peak, targets=None):
