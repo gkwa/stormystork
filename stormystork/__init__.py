@@ -1,5 +1,7 @@
 import argparse
 
+import stormystork.sheet
+
 
 DEFAULT_TARGETS = list(range(10, 201, 5))
 
@@ -81,8 +83,27 @@ def main():
         default=DEFAULT_TARGETS,
         help=f"Target rise percentages (default: {DEFAULT_TARGETS})",
     )
+    parser.add_argument(
+        "-f",
+        "--format",
+        choices=["text", "tsv"],
+        default="text",
+        help="Output format: text report, or tsv to paste into Google Sheets",
+    )
 
     args = parser.parse_args()
+
+    if args.format == "tsv":
+        print(
+            stormystork.sheet.render_tsv(
+                starting_volume=args.starting_volume,
+                side_reading=args.side_reading,
+                dome_peak=args.dome_peak,
+                targets=args.targets,
+            )
+        )
+        return
+
     calculate_rise(
         starting_volume=args.starting_volume,
         side_reading=args.side_reading,

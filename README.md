@@ -27,3 +27,20 @@ uv run --project /Users/mtm/pdev/taylormonacelli/stormystork stormystork \
 ```bash
 uv run stormystork --starting-volume=950 --side-reading=1600 --dome-peak=2500
 ```
+
+### Generate a Google Sheets calculator
+
+Emit a tab-separated block and copy it to the clipboard:
+
+```bash
+uv run stormystork --starting-volume=550 --side-reading=800 --dome-peak=1200 \
+  --format=tsv | pbcopy
+```
+
+In Google Sheets, select cell A1 and paste.
+
+Inputs land in B1:B3 and everything else is a formula referencing them.
+
+After the one-time paste, change the three inputs on your phone and the sheet recomputes.
+
+No Python needed for daily use.
