@@ -16,7 +16,7 @@ uvx --from git+https://github.com/gkwa/stormystork stormystork \
 ### Run with uv
 
 ```bash
-uv run --project /Users/mtm/pdev/taylormonacelli/stormystork stormystork \
+uv run --no-active --project /Users/mtm/pdev/taylormonacelli/stormystork stormystork \
   --starting-volume=950 \
   --side-reading=1600 \
   --dome-peak=2500
@@ -25,7 +25,7 @@ uv run --project /Users/mtm/pdev/taylormonacelli/stormystork stormystork \
 ### Run from project root
 
 ```bash
-uv run stormystork --starting-volume=950 --side-reading=1600 --dome-peak=2500
+uv run --no-active stormystork --starting-volume=950 --side-reading=1600 --dome-peak=2500
 ```
 
 ### Generate a Google Sheets calculator
@@ -33,8 +33,7 @@ uv run stormystork --starting-volume=950 --side-reading=1600 --dome-peak=2500
 Emit a tab-separated block and copy it to the clipboard:
 
 ```bash
-uv run stormystork --starting-volume=550 --side-reading=800 --dome-peak=1200 \
-  --format=tsv | pbcopy
+uv run --no-active stormystork --starting-volume=550 --side-reading=800 --dome-peak=1200 --format=tsv | pbcopy
 ```
 
 In Google Sheets, select cell A1 and paste.
